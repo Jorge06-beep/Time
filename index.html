@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tiempo</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         PANTALLA INICIAL
+    ========================== -->
+
+    <main class="screen home-screen" id="homeScreen">
+
+        <div class="content">
+
+            <p class="small-text">
+                UNA EXPERIENCIA SOBRE EL TIEMPO
+            </p>
+
+            <h1>
+                Es la hora<br>
+                de cambiar
+            </h1>
+
+            <p class="home-advice">
+                Hazlo en un lugar tranquilo y con cascos.<br>
+                <strong>¿Serás capaz de estar estos 5 minutos sin tu móvil?</strong>
+            </p>
+
+            <button id="startButton">
+                COMENZAR
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         PANTALLA DE REFLEXIÓN
+    ========================== -->
+
+    <main class="screen reflection-screen" id="reflectionScreen">
+
+        <div class="reflection-content">
+
+            <div class="reflection-message active" id="message1">
+                <p>MIRA LA PANTALLA</p>
+            </div>
+
+            <div class="reflection-message" id="message2">
+                <p>
+                    Pasamos una parte importante<br>
+                    de nuestra vida frente a ella
+                </p>
+            </div>
+
+            <div class="reflection-message" id="message3">
+                <p>
+
+                    <span class="stagger-line">
+                        Trabajamos
+                    </span>
+
+                    <span class="stagger-line">
+                        Estudiamos
+                    </span>
+
+                    <span class="stagger-line">
+                        Jugamos
+                    </span>
+
+                    <span class="stagger-line">
+                        Hablamos
+                    </span>
+
+                    <span class="stagger-line">
+                        Nos distraemos.
+                    </span>
+
+                </p>
+            </div>
+
+            <div class="reflection-message" id="message4">
+                <p>
+                    Y muchas veces ni siquiera nos damos cuenta<br>
+                    de cuánto tiempo ha pasado
+                </p>
+            </div>
+
+            <div class="reflection-message" id="message5">
+                <p>
+                    Pero hay algo que todos tenemos en común
+                </p>
+            </div>
+
+            <div class="reflection-message" id="message6">
+                <p class="important-message">
+                    El tiempo pasa.
+                </p>
+            </div>
+
+            <div class="reflection-message" id="message7">
+                <p>
+
+                    <span class="stagger-line">
+                        Para ti
+                    </span>
+
+                    <span class="stagger-line">
+                        Para mí
+                    </span>
+
+                    <span class="stagger-line">
+                        Para todos.
+                    </span>
+
+                </p>
+            </div>
+
+            <div class="reflection-message" id="message8">
+                <p>
+                    Ahora piensa en tu propio tiempo
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         PANTALLA DE PREGUNTAS
+    ========================== -->
+
+    <main class="screen question-screen" id="questionScreen">
+
+        <div class="question-content">
+
+            <div class="question active" id="nameQuestion">
+
+                <p class="question-number">
+                    01
+                </p>
+
+                <h2>
+                    Antes de empezar...
+                </h2>
+
+                <p class="question-text">
+                    ¿Cómo te llamas?
+                </p>
+
+                <input
+                    type="text"
+                    id="nameInput"
+                    placeholder="Escribe tu nombre"
+                    autocomplete="off"
+                >
+
+                <button class="continue-button" id="nameButton">
+                    CONTINUAR
+                </button>
+
+            </div>
+
+
+            <div class="question" id="ageQuestion">
+
+                <p class="question-number">
+                    02
+                </p>
+
+                <h2 id="nameGreeting">
+                    Encantado.
+                </h2>
+
+                <p class="question-text">
+                    ¿Cuántos años tienes?
+                </p>
+
+                <input
+                    type="number"
+                    id="ageInput"
+                    placeholder="Tu edad"
+                    min="1"
+                    max="120"
+                >
+
+                <select id="birthMonth" aria-label="Mes de tu cumpleaños">
+                    <option value="">¿En qué mes cumples?</option>
+                    <option value="0">Enero</option><option value="1">Febrero</option><option value="2">Marzo</option><option value="3">Abril</option><option value="4">Mayo</option><option value="5">Junio</option><option value="6">Julio</option><option value="7">Agosto</option><option value="8">Septiembre</option><option value="9">Octubre</option><option value="10">Noviembre</option><option value="11">Diciembre</option>
+                </select>
+
+                <button class="continue-button" id="ageButton">
+                    CONTINUAR
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         PANTALLA DEL TIEMPO VIVIDO
+    ========================== -->
+
+    <main class="screen lived-time-screen" id="livedTimeScreen">
+
+        <div class="lived-time-content">
+
+            <div class="lived-message">
+
+                <p class="lived-intro">
+                    Hasta ahora has vivido aproximadamente...
+                </p>
+
+                <div class="time-main">
+                    <span id="livedYears">0</span>
+                    <small>años</small>
+                </div>
+
+                <p class="lived-secondary">
+                    Eso son aproximadamente
+                </p>
+
+                <div class="time-stats">
+
+                    <div class="time-stat">
+                        <strong id="livedWeeks">0</strong>
+                        <span>semanas</span>
+                    </div>
+
+                    <div class="time-stat">
+                        <strong id="livedDays">0</strong>
+                        <span>días</span>
+                    </div>
+
+                    <div class="time-stat">
+                        <strong id="livedHours">0</strong>
+                        <span>horas</span>
+                    </div>
+
+                    <div class="time-stat">
+                        <strong id="livedMinutes">0</strong>
+                        <span>minutos</span>
+                    </div>
+
+                    <div class="time-stat seconds-stat">
+                        <strong id="livedSeconds">0</strong>
+                        <span>segundos</span>
+                    </div>
+
+                </div>
+
+                <p class="time-warning">
+                    Y cada segundo que pasa, ese número aumenta.
+                </p>
+
+                <button id="livedContinueButton">
+                    CONTINUAR
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         BATERÍA DE LA VIDA
+    ========================== -->
+
+    <main class="screen battery-screen" id="batteryScreen">
+
+        <div class="battery-content">
+
+            <p class="battery-intro">
+                Una vida tiene un límite.
+            </p>
+
+            <div class="life">
+                <div class="life-grid" id="lifeGrid"></div>
+                <p class="life-key">Cada mini batería es un año</p>
+            </div>
+
+            <div class="battery-percentage">
+
+                <span id="batteryPercentage">
+                    0
+                </span>
+
+                <span>%</span>
+
+            </div>
+
+            <p class="battery-meaning">
+                de tu vida todavía está por vivir.
+            </p>
+
+            <div class="battery-wasted-info" id="batteryWastedInfo">
+
+                <p class="battery-wasted-label">
+                    SI CONTINÚAS ASÍ...
+                </p>
+
+                <p class="battery-wasted-years">
+                    <span id="wastedLifeYears">0</span>
+                    <span>años</span>
+                </p>
+
+                <p class="battery-wasted-text">
+                    de tu vida podrían desaparecer frente a una pantalla.
+                </p>
+
+            </div>
+
+            <p class="battery-message" id="batteryMessage">
+                El tiempo que pasa no se recupera.
+            </p>
+
+            <button id="batteryContinueButton">
+                CONTINUAR
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         REFLEXIÓN SEGÚN LA EDAD
+    ========================== -->
+
+    <main class="screen decade-screen" id="decadeScreen">
+
+        <div class="decade-content">
+
+            <p class="decade-label" id="decadeLabel">
+                TU TIEMPO
+            </p>
+
+            <h2 id="decadeTitle">
+                Has vivido una parte de tu historia.
+            </h2>
+
+            <div
+                class="decade-messages"
+                id="decadeMessages"
+            >
+            </div>
+
+            <p
+                class="decade-final"
+                id="decadeFinal"
+            >
+            </p>
+
+            <button id="decadeContinueButton">
+                CONTINUAR
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         TIEMPO FRENTE A PANTALLAS
+    ========================== -->
+
+    <main class="screen screen-time-screen" id="screenTimeScreen">
+
+        <div class="screen-time-content">
+
+            <div
+                class="screen-time-message"
+                id="screenMessage1"
+            >
+                <p>
+                    Hoy todos gastamos tiempo<br>
+                    frente a las pantallas.
+                </p>
+            </div>
+
+            <div
+                class="screen-time-message"
+                id="screenMessage2"
+            >
+                <p>
+
+                    <span class="stagger-line">
+                        Deslizamos.
+                    </span>
+
+                    <span class="stagger-line">
+                        Miramos.
+                    </span>
+
+                    <span class="stagger-line">
+                        Pasamos de una cosa a otra.
+                    </span>
+
+                </p>
+            </div>
+
+            <div
+                class="screen-time-message"
+                id="screenMessage3"
+            >
+                <p>
+                    Y cuando miramos el reloj,<br>
+                    ya ha pasado otra hora.
+                </p>
+            </div>
+
+            <div
+                class="screen-time-message"
+                id="screenMessage4"
+            >
+                <p>
+                    Y a veces nos perdemos cosas<br>
+                    mientras miramos una pantalla.
+                </p>
+            </div>
+
+
+            <div
+                class="screen-time-question"
+                id="screenTimeQuestion"
+            >
+
+                <h2>
+                    ¿Cuánto tiempo pasas al día<br>
+                    frente a una pantalla?
+                </h2>
+
+                <p class="honest">
+                    Sé sincero. Mira tu tiempo de uso real.<br>
+                    <small>iPhone: Ajustes › Tiempo de uso · Android: Ajustes › Bienestar digital</small>
+                </p>
+
+                <div class="screen-time-input-wrapper">
+
+                    <input
+                        type="number"
+                        id="screenTimeHours"
+                        min="0"
+                        max="24"
+                        step="0.5"
+                        placeholder="0"
+                    >
+
+                    <span>
+                        horas al día
+                    </span>
+
+                </div>
+
+                <p class="screen-time-warning">
+                    Ese tiempo no se puede recuperar.
+                </p>
+
+                <button id="screenTimeButton">
+                    CONTINUAR
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         CONSEJO
+    ========================== -->
+
+    <main class="screen advice-screen" id="adviceScreen">
+
+        <div class="advice-content">
+
+            <div
+                class="advice-message"
+                id="adviceMessage1"
+            >
+                <p>
+                    No tiene sentido lamentar<br>
+                    el tiempo que ya pasó.
+                </p>
+            </div>
+
+            <div
+                class="advice-message"
+                id="adviceMessage2"
+            >
+                <p>
+                    No puedes recuperarlo.
+                </p>
+            </div>
+
+            <div
+                class="advice-message"
+                id="adviceMessage3"
+            >
+                <p>
+                    Pero sí puedes decidir<br>
+                    qué hacer con el tiempo que queda.
+                </p>
+            </div>
+
+            <div
+                class="advice-message"
+                id="adviceMessage4"
+            >
+                <p class="advice-important">
+                    El futuro todavía no ha pasado.
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <main class="screen end-screen" id="endScreen">
+        <div class="end-content" id="endContent"></div>
+    </main>
+
+    <div id="about">
+        <button id="aboutButton" type="button" aria-expanded="false">Conóceme</button>
+        <nav class="about-menu">
+            <a id="igLink" target="_blank" rel="noopener">Instagram</a>
+            <a id="webLink" target="_blank" rel="noopener"><span>Mis webs · pronto</span></a>
+        </nav>
+    </div>
+
+    <button id="soundButton" type="button" hidden>Silenciar</button>
+
+    <!-- =========================
+         LUZ DEL CURSOR
+    ========================== -->
+
+    <div class="cursor-light"></div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="audio.js"></script>
+    <script src="java.js"></script>
+    <script src="ages.js"></script>
+    <script src="about.js"></script>
+    <script src="final.js"></script>
+    <script src="effects.js"></script>
+
+</body>
+
+</html>

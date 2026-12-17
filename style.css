@@ -1,0 +1,2260 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: #f2f2f2;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    overflow: hidden;
+}
+
+
+/* =========================
+   PANTALLAS
+========================= */
+
+.screen {
+    position: absolute;
+
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+
+/* =========================
+   LUZ AMBIENTAL
+========================= */
+
+.screen::before {
+    content: "";
+
+    position: absolute;
+
+    width: 75vw;
+    height: 55vh;
+
+    top: 15%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background:
+        radial-gradient(
+            ellipse at 40% 45%,
+            rgba(130, 130, 130, 0.055) 0%,
+            rgba(100, 100, 100, 0.025) 30%,
+            transparent 70%
+        );
+
+    filter: blur(70px);
+
+    opacity: 0.8;
+
+    pointer-events: none;
+
+    animation: ambientMove 14s ease-in-out infinite alternate;
+}
+
+.screen::after {
+    content: "";
+
+    position: absolute;
+
+    width: 45vw;
+    height: 35vh;
+
+    top: 55%;
+    left: 35%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(150, 150, 150, 0.035),
+            transparent 70%
+        );
+
+    filter: blur(90px);
+
+    pointer-events: none;
+
+    animation: ambientMove2 18s ease-in-out infinite alternate;
+}
+
+
+/* =========================
+   HOME
+========================= */
+
+.home-screen {
+    opacity: 1;
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+}
+
+.home-screen.hide {
+    opacity: 0;
+
+    transform: scale(0.98);
+
+    pointer-events: none;
+}
+
+.content {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 30px;
+}
+
+
+/* =========================
+   TEXTO PRINCIPAL
+========================= */
+
+.small-text {
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    color: #666;
+
+    opacity: 0;
+
+    animation: appear 2s ease forwards;
+}
+
+h1 {
+    font-size: clamp(42px, 6vw, 82px);
+
+    font-weight: 700;
+
+    line-height: 1.05;
+
+    letter-spacing: -2px;
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    animation: appearTitle 2.5s ease forwards;
+
+    animation-delay: 0.5s;
+}
+
+
+/* =========================
+   BOTÓN COMENZAR
+========================= */
+
+#startButton {
+    position: relative;
+
+    z-index: 2;
+
+    margin-top: 25px;
+
+    background: rgba(25, 25, 25, 0.85);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 50px;
+
+    color: #999;
+
+    padding: 16px 38px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    animation: appearButton 2s ease forwards;
+
+    animation-delay: 2s;
+
+    transition:
+        color 0.7s ease,
+        background-color 0.7s ease,
+        border-color 0.7s ease,
+        box-shadow 0.7s ease,
+        transform 0.7s ease;
+}
+
+#startButton:hover {
+    background: #ffffff;
+
+    color: #050505;
+
+    border-color: #ffffff;
+
+    box-shadow:
+        0 0 20px rgba(255, 255, 255, 0.25),
+        0 0 50px rgba(255, 255, 255, 0.10);
+
+    transform: scale(1.05);
+}
+
+#startButton::before {
+    content: "";
+
+    position: absolute;
+
+    inset: -35px;
+
+    border-radius: 60px;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(255, 255, 255, 0.025),
+            transparent 70%
+        );
+
+    filter: blur(20px);
+
+    opacity: 0;
+
+    transition: opacity 1s ease;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+#startButton:hover::before {
+    opacity: 1;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(255, 255, 255, 0.10),
+            transparent 70%
+        );
+}
+
+
+/* =========================
+   PANTALLA DE REFLEXIÓN
+========================= */
+
+.reflection-screen {
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform: translateY(20px);
+
+    transition:
+        opacity 3.5s ease,
+        transform 3.5s ease;
+}
+
+.reflection-screen.show {
+    opacity: 1;
+
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+.reflection-content {
+    position: relative;
+
+    z-index: 3;
+
+    width: min(90%, 1000px);
+
+    height: 100%;
+}
+
+
+/* =========================
+   MENSAJES DE REFLEXIÓN
+========================= */
+
+.reflection-message {
+    position: absolute;
+
+    width: 100%;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    opacity: 0;
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+
+    pointer-events: none;
+}
+
+.reflection-message.active {
+    opacity: 1;
+
+    transform: translate(-50%, -50%);
+}
+
+.reflection-message.fade-out {
+    opacity: 0;
+
+    transform: translate(-50%, -53%);
+}
+
+.reflection-message p {
+    font-size: clamp(24px, 3vw, 42px);
+
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    color: #d0d0d0;
+
+    letter-spacing: -0.5px;
+}
+
+
+/* =========================
+   TEXTO PROGRESIVO
+========================= */
+
+.stagger-line {
+    display: block;
+
+    opacity: 0;
+
+    transform: translateY(12px);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+}
+
+.reflection-message.active .stagger-line {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/*
+ * Cada línea aparece un poco después
+ * de la anterior.
+ */
+
+.reflection-message.active .stagger-line:nth-child(1) {
+    transition-delay: 0.3s;
+}
+
+.reflection-message.active .stagger-line:nth-child(2) {
+    transition-delay: 1.1s;
+}
+
+.reflection-message.active .stagger-line:nth-child(3) {
+    transition-delay: 1.9s;
+}
+
+.reflection-message.active .stagger-line:nth-child(4) {
+    transition-delay: 2.7s;
+}
+
+.reflection-message.active .stagger-line:nth-child(5) {
+    transition-delay: 3.5s;
+}
+
+
+/* =========================
+   MENSAJE IMPORTANTE
+========================= */
+
+.reflection-message .important-message {
+    font-size: clamp(38px, 6vw, 76px);
+
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    color: #f2f2f2;
+}
+
+
+/* =========================
+   PANTALLA DE PREGUNTAS
+========================= */
+
+.question-screen {
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform: translateY(20px);
+
+    transition:
+        opacity 3.5s ease,
+        transform 3.5s ease;
+}
+
+.question-screen.show {
+    opacity: 1;
+
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+.question-content {
+    position: relative;
+
+    z-index: 3;
+
+    width: min(90%, 700px);
+
+    height: 100%;
+}
+
+
+/* =========================
+   PREGUNTAS
+========================= */
+
+.question {
+    position: absolute;
+
+    width: 100%;
+
+    top: 50%;
+    left: 50%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    transform: translate(-50%, -50%);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+}
+
+.question.active {
+    opacity: 1;
+
+    pointer-events: auto;
+
+    transform: translate(-50%, -50%);
+}
+
+.question.fade-out {
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform: translate(-50%, -55%);
+}
+
+
+/* =========================
+   NÚMERO DE PREGUNTA
+========================= */
+
+.question-number {
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    color: #555;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================
+   TEXTO DE PREGUNTAS
+========================= */
+
+.question h2 {
+    font-size: clamp(28px, 4vw, 48px);
+
+    font-weight: 700;
+
+    line-height: 1.1;
+
+    margin-bottom: 18px;
+}
+
+.question-text {
+    font-size: 18px;
+
+    color: #888;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================
+   INPUT
+========================= */
+
+.question input {
+    width: min(100%, 400px);
+
+    background: transparent;
+
+    border: none;
+
+    border-bottom: 1px solid #333;
+
+    outline: none;
+
+    color: #f2f2f2;
+
+    text-align: center;
+
+    font-family: inherit;
+
+    font-size: 28px;
+
+    padding: 12px 10px;
+
+    transition:
+        border-color 0.7s ease,
+        box-shadow 0.7s ease;
+}
+
+.question input:focus {
+    border-bottom-color: #aaa;
+
+    box-shadow:
+        0 10px 30px rgba(255, 255, 255, 0.025);
+}
+
+.question input::placeholder {
+    color: #333;
+}
+
+.question input[type="number"]::-webkit-inner-spin-button,
+.question input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+
+    margin: 0;
+}
+
+
+/* =========================
+   BOTONES CONTINUAR
+========================= */
+
+.continue-button {
+    margin-top: 35px;
+
+    background: rgba(25, 25, 25, 0.8);
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    border-radius: 50px;
+
+    color: #888;
+
+    padding: 14px 32px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.6s ease,
+        background-color 0.6s ease,
+        border-color 0.6s ease,
+        box-shadow 0.6s ease,
+        transform 0.6s ease;
+}
+
+.continue-button:hover {
+    background: #ffffff;
+
+    color: #050505;
+
+    border-color: #ffffff;
+
+    box-shadow:
+        0 0 25px rgba(255, 255, 255, 0.15);
+
+    transform: scale(1.04);
+}
+
+
+/* =========================
+   LUZ DEL CURSOR
+========================= */
+
+.cursor-light {
+    position: fixed;
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.035) 0%,
+            rgba(255, 255, 255, 0.018) 30%,
+            rgba(255, 255, 255, 0) 70%
+        );
+
+    transform: translate(-50%, -50%);
+
+    z-index: 10;
+
+    filter: blur(8px);
+
+    opacity: 0;
+
+    transition:
+        width 0.8s ease,
+        height 0.8s ease,
+        opacity 0.8s ease;
+}
+
+
+/* =========================
+   ANIMACIONES
+========================= */
+
+@keyframes ambientMove {
+
+    0% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+
+    35% {
+        transform: translateX(-47%) translateY(8px);
+    }
+
+    70% {
+        transform: translateX(-53%) translateY(-3px);
+    }
+
+    100% {
+        transform: translateX(-49%) translateY(12px);
+    }
+}
+
+@keyframes ambientMove2 {
+
+    0% {
+        transform: translate(-10px, 5px) scale(1);
+    }
+
+    50% {
+        transform: translate(20px, -10px) scale(1.08);
+    }
+
+    100% {
+        transform: translate(-15px, 15px) scale(0.96);
+    }
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes appearTitle {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+@keyframes appearButton {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   TIEMPO VIVIDO
+========================= */
+
+.lived-time-screen {
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform: translateY(20px);
+
+    transition:
+        opacity 3.5s ease,
+        transform 3.5s ease;
+}
+
+.lived-time-screen.show {
+    opacity: 1;
+
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+
+.lived-time-content {
+    position: relative;
+
+    z-index: 3;
+
+    width: min(90%, 900px);
+}
+
+
+.lived-message {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+
+.lived-intro {
+    font-size: 18px;
+
+    color: #888;
+
+    margin-bottom: 25px;
+
+    opacity: 0;
+
+    animation: livedAppear 2s ease forwards;
+}
+
+
+.time-main {
+    display: flex;
+
+    align-items: baseline;
+
+    gap: 12px;
+
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    animation: livedAppearUp 2s ease forwards;
+
+    animation-delay: 0.5s;
+}
+
+
+.time-main span {
+    font-size: clamp(70px, 11vw, 140px);
+
+    font-weight: 700;
+
+    line-height: 1;
+
+    letter-spacing: -5px;
+}
+
+
+.time-main small {
+    font-size: 18px;
+
+    color: #666;
+
+    letter-spacing: 2px;
+}
+
+
+.lived-secondary {
+    margin-top: 35px;
+
+    margin-bottom: 25px;
+
+    font-size: 16px;
+
+    color: #666;
+
+    opacity: 0;
+
+    animation: livedAppear 2s ease forwards;
+
+    animation-delay: 1s;
+}
+
+
+/* =========================
+   ESTADÍSTICAS
+========================= */
+
+.time-stats {
+    display: flex;
+
+    justify-content: center;
+
+    gap: clamp(25px, 6vw, 80px);
+
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    animation: livedAppearUp 2s ease forwards;
+
+    animation-delay: 1.3s;
+}
+
+
+.time-stat {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+.time-stat strong {
+    font-size: clamp(24px, 3vw, 40px);
+
+    font-weight: 500;
+
+    color: #d0d0d0;
+
+    letter-spacing: -1px;
+}
+
+
+.time-stat span {
+    font-size: 10px;
+
+    color: #555;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================
+   SEGUNDOS
+========================= */
+
+.seconds-stat strong {
+    min-width: 230px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================
+   FRASE FINAL
+========================= */
+
+.time-warning {
+    margin-top: 55px;
+
+    font-size: 17px;
+
+    color: #777;
+
+    opacity: 0;
+
+    animation: livedAppear 2s ease forwards;
+
+    animation-delay: 2s;
+}
+
+
+/* =========================
+   BOTÓN
+========================= */
+
+#livedContinueButton {
+    margin-top: 35px;
+
+    background: rgba(25, 25, 25, 0.8);
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    border-radius: 50px;
+
+    color: #888;
+
+    padding: 14px 32px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    animation: livedButtonAppear 2s ease forwards;
+
+    animation-delay: 3s;
+
+    transition:
+        color 0.6s ease,
+        background-color 0.6s ease,
+        border-color 0.6s ease,
+        box-shadow 0.6s ease,
+        transform 0.6s ease;
+}
+
+
+#livedContinueButton:hover {
+    background: #ffffff;
+
+    color: #050505;
+
+    border-color: #ffffff;
+
+    box-shadow:
+        0 0 25px rgba(255, 255, 255, 0.15);
+
+    transform: scale(1.04);
+}
+
+
+/* =========================
+   ANIMACIONES
+========================= */
+
+@keyframes livedAppear {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes livedAppearUp {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes livedButtonAppear {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+/* =========================
+   BATERÍA DE LA VIDA
+========================= */
+
+.battery-screen {
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform: translateY(20px);
+
+    transition:
+        opacity 3.5s ease,
+        transform 3.5s ease;
+}
+
+.battery-screen.show {
+    opacity: 1;
+
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+
+.battery-content {
+    position: relative;
+
+    z-index: 3;
+
+    width: min(90%, 850px);
+
+    height: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* =========================
+   INTRO
+========================= */
+
+.battery-intro {
+    position: absolute;
+
+    top: 10%;
+
+    font-size: 18px;
+
+    color: #888;
+
+    letter-spacing: 0.5px;
+
+    opacity: 0;
+
+    animation: batteryAppear 2s ease forwards;
+}
+
+
+/* =========================
+   BATERÍA
+========================= */
+
+.battery-wrapper {
+    position: relative;
+
+    width: min(75vw, 650px);
+
+    height: 270px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    animation:
+        batteryAppearUp 2s ease forwards;
+
+    animation-delay: 0.5s;
+}
+
+
+/* =========================
+   CUERPO
+========================= */
+
+.battery {
+    position: relative;
+
+    width: 100%;
+
+    height: 190px;
+
+    padding: 12px;
+
+    border: 2px solid rgba(255, 255, 255, 0.20);
+
+    border-radius: 35px;
+
+    background:
+        rgba(255, 255, 255, 0.015);
+
+    box-shadow:
+        inset 0 0 40px rgba(255, 255, 255, 0.025),
+        0 0 60px rgba(255, 255, 255, 0.025);
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   TERMINAL
+========================= */
+
+.battery-terminal {
+    position: absolute;
+
+    right: -7px;
+
+    width: 18px;
+
+    height: 70px;
+
+    border-radius:
+        0
+        8px
+        8px
+        0;
+
+    background:
+        rgba(255, 255, 255, 0.18);
+
+    box-shadow:
+        0 0 15px rgba(255, 255, 255, 0.03);
+}
+
+
+/* =========================
+   INTERIOR
+========================= */
+
+.battery-inner {
+    position: relative;
+
+    width: 100%;
+
+    height: 100%;
+
+    overflow: hidden;
+
+    border-radius: 23px;
+
+    background:
+        rgba(255, 255, 255, 0.018);
+}
+
+
+/* =========================
+   NIVEL DE BATERÍA
+========================= */
+
+.battery-level {
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    height: 100%;
+
+    width: 100%;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.07),
+            rgba(255, 255, 255, 0.18)
+        );
+
+    box-shadow:
+        0 0 35px rgba(255, 255, 255, 0.06);
+
+    transition:
+        width 8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+
+/*
+ * Brillo que recorre ligeramente
+ * la superficie de la batería.
+ */
+
+.battery-level::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    right: 0;
+
+    width: 120px;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.08)
+        );
+
+    filter: blur(15px);
+
+    animation:
+        batteryGlow 5s ease-in-out infinite alternate;
+}
+
+
+/* =========================
+   PORCENTAJE
+========================= */
+
+.battery-percentage {
+    margin-top: 20px;
+
+    display: flex;
+
+    align-items: baseline;
+
+    gap: 3px;
+
+    opacity: 0;
+
+    animation:
+        batteryAppear 2s ease forwards;
+
+    animation-delay: 1.5s;
+}
+
+
+.battery-percentage span:first-child {
+    font-size: clamp(40px, 5vw, 65px);
+
+    font-weight: 500;
+
+    letter-spacing: -3px;
+
+    color: #d0d0d0;
+
+    font-variant-numeric:
+        tabular-nums;
+}
+
+
+.battery-percentage span:last-child {
+    font-size: 18px;
+
+    color: #555;
+}
+
+
+/* =========================
+   MENSAJE
+========================= */
+
+.battery-message {
+    margin-top: 45px;
+
+    font-size: 20px;
+
+    color: #c0c0c0;
+
+    opacity: 0;
+
+    transform: translateY(10px);
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+}
+
+
+.battery-message.show {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =========================
+   BOTÓN
+========================= */
+
+#batteryContinueButton {
+    margin-top: 30px;
+
+    background:
+        rgba(25, 25, 25, 0.8);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.10);
+
+    border-radius: 50px;
+
+    color: #888;
+
+    padding: 14px 32px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 2s ease,
+        color 0.6s ease,
+        background-color 0.6s ease,
+        border-color 0.6s ease,
+        box-shadow 0.6s ease,
+        transform 0.6s ease;
+}
+
+
+#batteryContinueButton.show {
+    opacity: 1;
+
+    pointer-events: auto;
+}
+
+
+#batteryContinueButton:hover {
+    background: #ffffff;
+
+    color: #050505;
+
+    border-color: #ffffff;
+
+    box-shadow:
+        0 0 25px rgba(255, 255, 255, 0.15);
+
+    transform: scale(1.04);
+}
+
+
+/* =========================
+   ANIMACIONES
+========================= */
+
+@keyframes batteryAppear {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes batteryAppearUp {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes batteryGlow {
+
+    from {
+        transform: translateX(-20px);
+    }
+
+    to {
+        transform: translateX(20px);
+    }
+
+}
+
+/* =========================================
+   DÉCADAS
+========================================= */
+
+.decade-screen {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+
+    transition:
+        opacity 3.5s ease,
+        transform 3.5s ease;
+}
+
+.decade-screen.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.decade-content {
+    position: relative;
+    z-index: 3;
+
+    width: min(90%, 850px);
+    min-height: 70vh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.decade-label {
+    margin-bottom: 25px;
+
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    color: #555;
+
+    opacity: 0;
+
+    transition: opacity 1.5s ease;
+}
+
+.decade-content h2 {
+    max-width: 800px;
+
+    margin-bottom: 50px;
+
+    font-size: clamp(32px, 5vw, 60px);
+
+    font-weight: 500;
+
+    line-height: 1.15;
+
+    letter-spacing: -1.5px;
+
+    color: #e0e0e0;
+
+    opacity: 0;
+
+    transition: opacity 1.8s ease;
+}
+
+.decade-messages {
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+
+    max-width: 700px;
+
+    min-height: 150px;
+}
+
+.decade-message {
+    font-size: clamp(18px, 2vw, 24px);
+
+    line-height: 1.5;
+
+    color: #999;
+
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    transition:
+        opacity 1.5s ease,
+        transform 1.5s ease;
+}
+
+.decade-message.show {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+.decade-final {
+    max-width: 700px;
+
+    margin-top: 45px;
+
+    font-size: clamp(20px, 2.5vw, 30px);
+
+    line-height: 1.4;
+
+    color: #d0d0d0;
+
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+}
+
+.decade-final.show {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+#decadeContinueButton {
+    margin-top: 40px;
+
+    background: rgba(25, 25, 25, 0.8);
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    border-radius: 50px;
+
+    color: #888;
+
+    padding: 14px 32px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 2s ease,
+        color 0.6s ease,
+        background-color 0.6s ease,
+        border-color 0.6s ease,
+        box-shadow 0.6s ease,
+        transform 0.6s ease;
+}
+
+#decadeContinueButton.show {
+    opacity: 1;
+
+    pointer-events: auto;
+}
+
+#decadeContinueButton:hover {
+    background: #ffffff;
+
+    color: #050505;
+
+    border-color: #ffffff;
+
+    box-shadow:
+        0 0 25px rgba(255, 255, 255, 0.15);
+
+    transform: scale(1.04);
+}
+
+/* =========================================
+   TIEMPO PERDIDO FRENTE A PANTALLAS
+========================================= */
+
+.screen-time-screen {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+
+    transition:
+        opacity 3.5s ease,
+        transform 3.5s ease;
+}
+
+.screen-time-screen.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.screen-time-content {
+    position: relative;
+    z-index: 3;
+
+    width: min(90%, 950px);
+    height: 100%;
+}
+
+.screen-time-message {
+    position: absolute;
+
+    width: 100%;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    opacity: 0;
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+
+    pointer-events: none;
+}
+
+.screen-time-message.active {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+}
+
+.screen-time-message.fade-out {
+    opacity: 0;
+    transform: translate(-50%, -53%);
+}
+
+.screen-time-message p {
+    font-size: clamp(24px, 3vw, 42px);
+
+    line-height: 1.5;
+
+    color: #d0d0d0;
+
+    font-weight: 400;
+
+    letter-spacing: -0.5px;
+}
+
+.screen-time-important {
+    font-size: clamp(34px, 5vw, 68px) !important;
+
+    font-weight: 700 !important;
+
+    letter-spacing: 3px !important;
+
+    color: #f2f2f2 !important;
+}
+
+
+/* =========================================
+   TEXTO ESCALONADO
+========================================= */
+
+.screen-time-message .stagger-line {
+    display: block;
+
+    opacity: 0;
+
+    transform: translateY(12px);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+}
+
+.screen-time-message.active .stagger-line {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+.screen-time-message.active .stagger-line:nth-child(1) {
+    transition-delay: 0.3s;
+}
+
+.screen-time-message.active .stagger-line:nth-child(2) {
+    transition-delay: 1.1s;
+}
+
+.screen-time-message.active .stagger-line:nth-child(3) {
+    transition-delay: 1.9s;
+}
+
+
+/* =========================================
+   PREGUNTA
+========================================= */
+
+.screen-time-question {
+    position: absolute;
+
+    width: 100%;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+}
+
+.screen-time-question.show {
+    opacity: 1;
+
+    pointer-events: auto;
+
+    transform: translate(-50%, -50%);
+}
+
+.screen-time-label {
+    margin-bottom: 30px;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    color: #555;
+}
+
+.screen-time-question h2 {
+    max-width: 900px;
+
+    margin: 0 auto 45px;
+
+    font-size: clamp(27px, 4vw, 52px);
+
+    line-height: 1.2;
+
+    font-weight: 500;
+
+    letter-spacing: -1.5px;
+
+    color: #e0e0e0;
+}
+
+.screen-time-input-wrapper {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: baseline;
+
+    gap: 12px;
+}
+
+.screen-time-input-wrapper input {
+    width: 150px;
+
+    background: transparent;
+
+    border: none;
+
+    border-bottom: 1px solid #333;
+
+    outline: none;
+
+    color: #f2f2f2;
+
+    text-align: center;
+
+    font-family: inherit;
+
+    font-size: 42px;
+
+    padding: 10px;
+
+    transition:
+        border-color 0.7s ease,
+        box-shadow 0.7s ease;
+}
+
+.screen-time-input-wrapper input:focus {
+    border-bottom-color: #aaa;
+
+    box-shadow:
+        0 10px 30px rgba(255, 255, 255, 0.025);
+}
+
+.screen-time-input-wrapper input::placeholder {
+    color: #333;
+}
+
+.screen-time-input-wrapper span {
+    font-size: 16px;
+
+    color: #666;
+}
+
+.screen-time-input-wrapper input::-webkit-inner-spin-button,
+.screen-time-input-wrapper input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+
+    margin: 0;
+}
+
+.screen-time-warning {
+    margin-top: 45px;
+
+    font-size: 18px;
+
+    color: #777;
+}
+
+#screenTimeButton {
+    margin-top: 35px;
+
+    background: rgba(25, 25, 25, 0.8);
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    border-radius: 50px;
+
+    color: #888;
+
+    padding: 14px 32px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.6s ease,
+        background-color 0.6s ease,
+        border-color 0.6s ease,
+        box-shadow 0.6s ease,
+        transform 0.6s ease;
+}
+
+#screenTimeButton:hover {
+    background: #ffffff;
+
+    color: #050505;
+
+    border-color: #ffffff;
+
+    box-shadow:
+        0 0 25px rgba(255, 255, 255, 0.15);
+
+    transform: scale(1.04);
+}
+
+
+/* =========================================
+   CONSEJO
+========================================= */
+
+.advice-screen {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+
+    transition:
+        opacity 3.5s ease,
+        transform 3.5s ease;
+}
+
+.advice-screen.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.advice-content {
+    position: relative;
+    z-index: 3;
+
+    width: min(90%, 900px);
+    height: 100%;
+}
+
+.advice-message {
+    position: absolute;
+
+    width: 100%;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    opacity: 0;
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+
+    pointer-events: none;
+}
+
+.advice-message.active {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+}
+
+.advice-message.fade-out {
+    opacity: 0;
+    transform: translate(-50%, -53%);
+}
+
+.advice-message p {
+    font-size: clamp(24px, 3vw, 42px);
+
+    line-height: 1.5;
+
+    color: #d0d0d0;
+
+    letter-spacing: -0.5px;
+}
+
+.advice-important {
+    font-size: clamp(34px, 5vw, 68px) !important;
+
+    font-weight: 700 !important;
+
+    letter-spacing: 3px !important;
+
+    color: #f2f2f2 !important;
+}
+
+
+/* =========================================
+   BATERÍA - TIEMPO PERDIDO
+========================================= */
+
+.battery-wasted {
+    position: absolute;
+
+    top: 0;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(150, 25, 25, 0.45),
+            rgba(220, 45, 45, 0.75)
+        );
+
+    box-shadow:
+        0 0 30px rgba(220, 40, 40, 0.18);
+
+    opacity: 0;
+
+    transition:
+        left 3s ease,
+        width 3s ease,
+        opacity 2s ease;
+}
+
+.battery-wasted.show {
+    opacity: 1;
+}
+
+.battery-wasted-info {
+    margin-top: 35px;
+
+    text-align: center;
+
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+}
+
+.battery-wasted-info.show {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+.battery-wasted-label {
+    margin-bottom: 8px;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    color: #8a5555;
+}
+
+.battery-wasted-years {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: baseline;
+
+    gap: 8px;
+}
+
+.battery-wasted-years span:first-child {
+    font-size: clamp(42px, 5vw, 65px);
+
+    font-weight: 500;
+
+    letter-spacing: -3px;
+
+    color: #d65a5a;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.battery-wasted-years span:last-child {
+    font-size: 18px;
+
+    color: #7a4a4a;
+}
+
+.battery-wasted-text {
+    margin-top: 10px;
+
+    font-size: 17px;
+
+    color: #777;
+
+    line-height: 1.5;
+}
+
+/* ===== Estados de pantalla (arreglos) ===== */
+/* Lo oculto no se puede pulsar ni enfocar */
+.screen:not(.home-screen) { visibility: hidden; transition: opacity 3.5s ease, transform 3.5s ease, visibility 0s 3.5s; }
+.screen:not(.home-screen).show { visibility: visible; transition-delay: 0s; }
+.home-screen.hide { visibility: hidden; transition: opacity 2s ease, transform 2s ease, visibility 0s 2s; }
+/* Las animaciones esperan a que la pantalla se vea */
+.screen:not(.home-screen):not(.show) * { animation-play-state: paused !important; }
+.battery-screen:not(.wasted) .battery-wasted-info { display: none; }
+
+/* Pantallas pequeñas: scroll en vez de cortar */
+.screen { height: 100dvh; overflow: hidden auto; align-items: safe center; }
+.time-stats { flex-wrap: wrap; }
+.seconds-stat strong { min-width: 11ch; }
+@media (max-height: 800px) {
+    .battery-intro { position: static; }
+    .battery-content { height: auto; padding: 20px 0; }
+    .battery-wrapper { height: 130px; }
+    .battery { height: 100px; }
+    .battery-message, .time-warning { margin-top: 20px; }
+    .battery-wasted-info { margin-top: 10px; }
+    .decade-content h2 { margin-bottom: 25px; }
+}
+
+/* ===== Estilo: brasa cálida, pérdida en rojo ===== */
+body { background: #120b08; color: #fbeee0; font-family: Georgia, "Palatino Linotype", serif; }
+button { font-family: inherit; }
+.screen::before { background: radial-gradient(ellipse, rgba(255,140,50,.20), rgba(190,60,20,.08) 35%, transparent 70%); }
+.screen::after { background: radial-gradient(ellipse, rgba(255,180,90,.10), transparent 70%); }
+.battery-screen.wasted::before { background: radial-gradient(ellipse, rgba(220,30,20,.28), transparent 70%); }
+.cursor-light { background: radial-gradient(circle, rgba(255,170,80,.10), transparent 70%); }
+.battery-level { background: linear-gradient(90deg, #7a3510, #f0a14a); }
+.small-text, .question-number, .time-stat span, .time-main small, .lived-secondary { color: #b59a84; }
+#startButton, .continue-button, #livedContinueButton, #batteryContinueButton, #decadeContinueButton, #screenTimeButton { color: #f3c99b; border-color: rgba(240,161,74,.45); background: rgba(60,30,15,.6); }
+#startButton:hover, .continue-button:hover, #livedContinueButton:hover, #batteryContinueButton:hover, #decadeContinueButton:hover, #screenTimeButton:hover { background: #f0a14a; color: #120b08; }
+:focus-visible { outline: 2px solid #f0a14a; outline-offset: 4px; }
+
+/* ===== Final y sonido ===== */
+.end-content { position: relative; z-index: 3; width: min(90%, 700px); display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.end-content h2 { font-size: clamp(30px, 5vw, 56px); overflow-wrap: anywhere; }
+.end-content input { width: min(100%, 400px); accent-color: #f0a14a; }
+.end-years { font-size: 28px; color: #f0a14a; }
+.end-years span { font-size: clamp(64px, 12vw, 130px); }
+#soundButton { position: fixed; top: 16px; right: 16px; z-index: 20; padding: 8px 16px; border-radius: 30px; border: 1px solid rgba(240,161,74,.35); background: transparent; color: #f3c99b; cursor: pointer; }
+
+.end-screen { opacity: 0; }
+.end-screen.show { opacity: 1; }
+
+/* ===== Batería por años ===== */
+.life { width: min(90vw, 650px); }
+.life-grid { display: grid; grid-template-columns: repeat(21, 1fr); gap: 4px; padding: 14px; border: 2px solid rgba(255,220,180,.25); border-radius: 22px; }
+.life-grid i { aspect-ratio: 2 / 3; border-radius: 4px; background: #f0a14a; transition: background-color .8s, box-shadow .8s, transform .8s; }
+.life-grid i.lived { background: #4a352a; }
+.life-grid i.burning { background: #ff3b24; box-shadow: 0 0 16px #ff3b24; transform: translateY(-5px) scale(1.15); }
+.life-grid i.lost { background: transparent; box-shadow: inset 0 0 0 1px #a8362a; }
+.life-key { margin-top: 10px; font-size: 13px; color: #b59a84; }
+
+/* ===== Recorrido final ===== */
+.end-content { padding: 30px 0; text-align: center; transition: opacity 2s ease, filter 2s ease; }
+.end-content.out { opacity: 0; filter: blur(10px); pointer-events: none; }
+.big { font-size: clamp(48px, 9vw, 100px); color: #f0a14a; line-height: 1.1; }
+.art { width: min(80vw, 320px); fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.art * { stroke-dasharray: 1; animation: draw 2s ease both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+#moment { min-height: 300px; transition: opacity 2s ease, filter 2s ease; }
+#moment.blur { opacity: 0; filter: blur(12px); }
+.choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+.choice { width: 260px; padding: 20px; border-radius: 24px; border: 1px solid #f0a14a; background: rgba(240,161,74,.12); color: #ffd9a8; font-size: 22px; cursor: pointer; transition: transform .4s, box-shadow .4s; }
+.choice .art { width: 100%; }
+.choice.cold { border-color: #56606e; background: rgba(90,110,140,.1); color: #9aa6b8; }
+.choice:hover, .choice:focus-visible { transform: translateY(-6px); box-shadow: 0 10px 40px rgba(255,160,70,.2); }
+.lost-life { display: flex; flex-direction: column; align-items: center; color: #8d939c; animation: fade 25s linear forwards; }
+.lost-life .big { color: inherit; }
+.lost-life #missed { min-height: 3em; }
+.sun { width: 36px; height: 36px; border-radius: 50%; background: #f0a14a; animation: day 2.5s linear infinite; }
+@keyframes day { from { transform: translate(-150px, 30px); opacity: 0; } 50% { transform: translate(0, -10px); opacity: 1; } to { transform: translate(150px, 30px); opacity: 0; } }
+@keyframes fade { to { filter: grayscale(1) brightness(.55); } }
+#date { padding: 12px; border-radius: 12px; border: 1px solid #f0a14a; background: #24150e; color: #fbeee0; color-scheme: dark; font: inherit; }
+.link { background: none; border: 0; color: #b59a84; text-decoration: underline; cursor: pointer; }
+.end-screen { transition: background-color 3s !important; }
+
+/* ===== Mini baterías ===== */
+.life { position: relative; }
+.life-grid { grid-auto-flow: column; grid-template-rows: repeat(4, auto); row-gap: 9px; }
+.life::after { content: ""; position: absolute; right: -9px; top: 38px; width: 7px; height: 36%; border-radius: 0 6px 6px 0; background: rgba(255,220,180,.3); }
+.life-grid i, .life-grid i.lived, .life-grid i.burning, .life-grid i.lost { position: relative; background: none; box-shadow: none; border: 1.5px solid #f0a14a; border-radius: 3px; transform: none; }
+.life-grid i::before { content: ""; position: absolute; left: 30%; right: 30%; top: -4px; height: 3px; background: #f0a14a; }
+.life-grid i::after { content: ""; position: absolute; left: 1px; right: 1px; bottom: 1px; height: calc(100% - 2px); border-radius: 1px; background: #f0a14a; transition: height 1.2s ease, background-color 1.2s ease; }
+.life-grid i.lived, .life-grid i.lived::before { border-color: #5a4335; }
+.life-grid i.lived::before { background: #5a4335; }
+.life-grid i.lived::after, .life-grid i.lost::after { height: 0; }
+.life-grid i.burning, .life-grid i.lost { border-color: #e23a28; }
+.life-grid i.burning::before, .life-grid i.lost::before { background: #e23a28; }
+.life-grid i.burning::after, .life-grid i.lost::after { background: #ff3b24; }
+@media (max-width: 500px) { .life-grid { gap: 7px 2px; padding: 8px; } }
+
+/* ===== Transición a la batería: un solo fundido ===== */
+.battery-content * { animation: none !important; }
+.battery-intro, .battery-percentage, .battery-meaning { opacity: 1; }
+.battery-intro { position: static; margin-bottom: 24px; }
+
+/* ===== Texto del futuro, como el resto ===== */
+.advice-message p.advice-important { font-size: clamp(24px, 3vw, 42px) !important; font-weight: 400 !important; letter-spacing: -.5px !important; color: #f0a14a !important; }
+
+/* ===== Pregunta de tiempo de uso ===== */
+.honest { margin: 18px 0; font-size: 20px; color: #f3c99b; line-height: 1.6; }
+.honest small { font-size: 14px; color: #b59a84; }
+#screenTimeHours { color: #fbeee0; border-bottom-color: #f0a14a; }
+#screenTimeHours::placeholder { color: #8a7060; }
+.screen-time-input-wrapper span, .screen-time-warning { color: #b59a84; }
+.screen-time-question h2 { font-size: clamp(26px, 3.6vw, 46px); }
+
+/* ===== Aviso inicial ===== */
+.home-advice { margin: 24px 0; font-size: 17px; line-height: 1.8; color: #b59a84; }
+.home-advice strong { color: #f0a14a; font-weight: 400; }
+
+/* ===== Vida aprovechada y final ===== */
+.end-content .art path, .end-content .art circle { animation-name: draw; }
+.end-content > .art, .good-life .art { color: #f0a14a; }
+.good-life { display: flex; flex-direction: column; align-items: center; animation: bloom 25s linear both; }
+.good-life #gained { min-height: 3em; }
+.good-life .art > :nth-child(2) { animation-delay: 6s; }
+.good-life .art > :nth-child(3) { animation-delay: 20s; }
+@keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 10% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes bloom { from { filter: grayscale(.8) brightness(.7); } to { filter: none; } }
+
+/* "El tiempo pasa." igual que el resto de frases */
+.reflection-message p.important-message { font-size: clamp(24px, 3vw, 42px) !important; font-weight: 400 !important; letter-spacing: normal !important; color: #f0a14a !important; }
+
+.so-far { font-size: clamp(24px, 3vw, 36px); margin-bottom: 14px; }
+
+/* Batería a medias: conserva solo la parte que queda */
+.life-grid i.partial::after { height: calc((100% - 2px) * var(--level)); }
+
+#birthMonth { display: block; margin: 16px auto 0; padding: 10px 16px; border-radius: 12px; border: 1px solid rgba(240,161,74,.45); background: #24150e; color: #fbeee0; font: inherit; }
+#brave { color: #f0a14a; font-size: 20px; min-height: 1.5em; }
+
+/* ===== Conóceme (menú desde su origen) ===== */
+#about { position: fixed; top: 16px; right: 16px; z-index: 30; }
+#aboutButton { padding: 8px 18px; border-radius: 30px; border: 1px solid rgba(240,161,74,.45); background: rgba(60,30,15,.6); color: #f3c99b; cursor: pointer; }
+.about-menu { position: absolute; top: calc(100% + 8px); right: 0; width: 210px; display: flex; flex-direction: column; padding: 8px; border-radius: 18px; border: 1px solid rgba(240,161,74,.35); background: #24150e; transform-origin: top right; transform: scale(.3); opacity: 0; visibility: hidden; transition: transform .35s cubic-bezier(.2,.9,.3,1.2), opacity .25s, visibility 0s .35s; }
+#about.open .about-menu { transform: scale(1); opacity: 1; visibility: visible; transition-delay: 0s; }
+.about-menu a, .about-menu span { padding: 12px 14px; border-radius: 12px; color: #fbeee0; text-decoration: none; text-align: left; }
+.about-menu a:hover, .about-menu a:focus-visible { background: rgba(240,161,74,.18); }
+.about-menu span { color: #8a7060; }
+#soundButton { top: auto; bottom: 16px; }
+
+/* ===== Mantener pulsado ===== */
+.choice { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.choice::before { content: ""; position: absolute; inset: 0; background: rgba(240,161,74,.35); transform: scaleY(0); transform-origin: bottom; transition: transform .3s ease; }
+.choice.cold::before { background: rgba(110,135,170,.4); }
+.choice.holding::before { transform: scaleY(1); transition: transform 1.5s linear; }
+.choice > * { position: relative; pointer-events: none; }
+.hold-hint { color: #b59a84; font-size: 15px; }
+.about-menu a span { padding: 0; }
+
+/* La batería que se quema parte desde su carga real */
+.life-grid i.burning::after { height: calc((100% - 2px) * var(--level, 1)); }
+
+/* ===== Fundidos ===== */
+html { background: #120b08; }
+body { animation: enter 2s ease; transition: opacity 2.2s ease, filter 2.2s ease; }
+body.leaving { opacity: 0; filter: blur(8px); pointer-events: none; }
+@keyframes enter { from { opacity: 0; } }
+#pic, #gained, #missed { transition: opacity 1s ease, filter 1s ease; }
+.swap { opacity: 0; filter: blur(8px); }
+.end-content > h2, .end-content > p, .end-content > button, #about:not([hidden]) { animation: rise 1.8s ease both; }
+.end-content > p { animation-delay: .7s; }
+.end-content > button { animation-delay: 1.4s; }
+@keyframes rise { from { opacity: 0; filter: blur(6px); } }
+
+/* ===== Vibración al elegir ===== */
+.choice.holding { animation: shake .12s linear infinite; }
+@keyframes shake { 0%, 100% { transform: translate(0, -6px); } 25% { transform: translate(-2px, -5px) rotate(-.5deg); } 75% { transform: translate(2px, -7px) rotate(.5deg); } }
