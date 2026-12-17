@@ -1,7 +1,7 @@
 /* Botón «Conóceme»: el menú crece desde el propio botón */
 
 /* CAMBIA ESTO por tu usuario de Instagram (sin @) */
-const INSTAGRAM = "tu_usuario";
+const INSTAGRAM = "jorge.pm_06";
 /* Cuando tengas tu web de webs, pon aquí su dirección */
 const PORTFOLIO = "";
 
