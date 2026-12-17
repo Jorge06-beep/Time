@@ -1,0 +1,15 @@
+{
+  "name": "time",
+  "version": "1.0.0",
+  "description": "Una experiencia sobre el tiempo",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"No tests specified\""
+  },
+  "keywords": ["time", "experience", "interactive"],
+  "author": "Jorge06-beep",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^1.1.1"
+  }
+}
