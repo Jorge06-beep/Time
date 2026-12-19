@@ -2256,5 +2256,7 @@ body.leaving { opacity: 0; filter: blur(8px); pointer-events: none; }
 @keyframes rise { from { opacity: 0; filter: blur(6px); } }
 
 /* ===== Vibración al elegir ===== */
-.choice.holding { animation: shake .12s linear infinite; }
-@keyframes shake { 0%, 100% { transform: translate(0, -6px); } 25% { transform: translate(-2px, -5px) rotate(-.5deg); } 75% { transform: translate(2px, -7px) rotate(.5deg); } }
+.choice.holding { animation: shake .45s ease-in-out infinite; }
+@keyframes shake { 0%, 100% { transform: translate(0, -6px); } 25% { transform: translate(-.7px, -6px); } 75% { transform: translate(.7px, -6px); } }
+
+.age-error { min-height: 1.5em; margin-top: 10px; color: #f0a14a; font-size: 16px; }

@@ -376,6 +376,11 @@ ageInput.addEventListener(
 );
 
 
+const MAX_AGE = 83;
+const ageError = document.getElementById("ageError");
+
+ageInput.addEventListener("input", () => ageError.textContent = "");
+
 function saveAge() {
 
     if (!ageQuestion.classList.contains("active")) return;
@@ -384,10 +389,19 @@ function saveAge() {
         parseInt(ageInput.value);
 
 
+    if (age > MAX_AGE) {
+
+        ageError.textContent =
+            `Esta experiencia llega hasta los ${MAX_AGE} años. Escribe una edad igual o menor.`;
+        ageInput.focus();
+
+        return;
+
+    }
+
     if (
         isNaN(age) ||
-        age < 1 ||
-        age > 120
+        age < 1
     ) {
 
         ageInput.focus();
@@ -397,6 +411,7 @@ function saveAge() {
     }
 
 
+    ageError.textContent = "";
     userAge = age;
 
     /* sin mes indicado se toma medio año, que es la media */

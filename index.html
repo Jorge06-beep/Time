@@ -8,14 +8,6 @@
     <title>Tiempo</title>
 
     <link rel="stylesheet" href="style.css">
-
-    <script>
-          window.va = window.va || function () {
-            (window.vaq = window.vaq || []).push(arguments);
-          };
-    </script>
-    <script defer src="/_vercel/insights/script.js"></script>
-    
 </head>
 
 <body>
@@ -199,8 +191,10 @@
                     id="ageInput"
                     placeholder="Tu edad"
                     min="1"
-                    max="120"
+                    max="83"
                 >
+
+                <p class="age-error" id="ageError" role="alert"></p>
 
                 <select id="birthMonth" aria-label="Mes de tu cumpleaños">
                     <option value="">¿En qué mes cumples?</option>
